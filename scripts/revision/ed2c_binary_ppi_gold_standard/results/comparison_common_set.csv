@@ -1,0 +1,2 @@
+reference,comparator,method,delta,difference_ci_low,difference_ci_high,standard_error,p_raw,p_figure_label
+mint,reclip_anchor,paired_delong,0.028192926496000973,0.022230848174090247,0.0341550048179117,0.003041932591077612,1.8949642330690293e-20,1.90e-20
