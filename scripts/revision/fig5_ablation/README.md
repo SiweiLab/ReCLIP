@@ -5,7 +5,7 @@
 - **a** compares ReCLIP, mean-pooled ESM-2 and MINT embeddings, Intra-protein and Inter-protein on the original stratified tenfold mutation evaluation. The displayed P values compare ReCLIP with Intra-protein.
 - **b** evaluates 1,679 mutation–interaction records for which the same mutation has different annotated outcomes across partners. The [record and fold table](partner_dependent_subset/partner_dependent_1679.csv) contains the retained records and their fivefold assignment. Mutation identity uses the target, position, reference amino acid and substituted amino acid. Each represented outcome has at least two records and the largest class count is at most four times the smallest within each mutation. The split groups records by ordered target–partner protein pair. The ROC panel compares six methods, with the displayed P value comparing ReCLIP with Intra-protein.
 - **c** compares the learned neighborhood with the queried residue, a size-matched local-sequence neighborhood and a random neighborhood. The random control includes the queried residue and four other residues per attention head, using seeds 13, 37 and 71. The displayed P values compare ReCLIP with the queried-residue control.
-- **d** shows one-vs-rest AUROC, AUPRC, balanced accuracy, precision and F1 for the disrupting, decreasing and increasing classes. The balanced accuracy axis is labeled `Balanced acc.` in the figure.
+- **d** shows one-vs-rest AUROC, AUPRC, balanced accuracy, precision and F1 for the disrupting, decreasing and increasing classes. The balanced accuracy axis is labeled `Balanced acc.` in the figure. [Per-class results](results/per_class_metrics.csv)
 
 ## Evaluate and inspect results
 
@@ -21,14 +21,6 @@ python -m scripts.revision.evaluate_multiclass scores.csv \
 ```
 
 The random control averages seed-level metrics within each paired resample. Pass `--outcome disrupting --outcome decreasing --outcome increasing` for the radar metrics. The evaluator applies Holm correction to the comparisons it computes.
-
-## Plot Figure 5d
-
-With [Matplotlib installed](../README.md#run-the-analyses), run [`plot_radar.py`](plot_radar.py) from the repository root. It reads [the bundled one-vs-rest metrics](results/per_class_metrics.csv) and writes the three radar panels as PDF and PNG.
-
-```bash
-python -m scripts.revision.fig5_ablation.plot_radar --out-dir revision_figures
-```
 
 ## Extract representations and fit a matched readout
 
