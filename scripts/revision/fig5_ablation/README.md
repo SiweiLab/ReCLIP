@@ -20,7 +20,7 @@ python -m scripts.revision.evaluate_multiclass scores.csv \
   --protocol mutation_random_10fold --seed 20261027 --out-dir ablation_evaluation
 ```
 
-The random control averages seed-level metrics within each paired resample. Pass `--outcome disrupting --outcome decreasing --outcome increasing` for the radar metrics. Holm correction in this command covers the supplied methods, metrics and outcomes. The archived result tables preserve the adjustments of the original experiments, including comparisons outside the plotted rows.
+The random control averages seed-level metrics within each paired resample. Pass `--outcome disrupting --outcome decreasing --outcome increasing` for the radar metrics. The evaluator applies Holm correction to the comparisons it computes.
 
 ## Plot Figure 5d
 

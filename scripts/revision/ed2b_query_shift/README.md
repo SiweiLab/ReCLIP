@@ -5,7 +5,7 @@ The pMHC analysis evaluates shifts of −2 through +2 residues from the peptide 
 ## Result tables
 
 - [pMHC AUROCs](pmhc_center_shift/results/auroc_by_shift_per_allele.csv) contains 30 allele–position rows with pointwise 95% DeLong intervals and two-sided paired DeLong P values relative to the center. Holm correction covers the 24 comparisons.
-- [Mutation AUROCs](mutation_fixed_classifier_shift/results/shift_results_table.csv) contains the seven displayed results. Confidence intervals use 5,000 paired record resamples. The archived adjusted P values use the original family of 108 metric-by-shift comparisons. The shift AUROCs shown here use the original stratified tenfold test predictions.
+- [Mutation AUROCs](mutation_fixed_classifier_shift/results/shift_results_table.csv) reports seven AUROCs from the stratified tenfold test predictions. The 95% intervals use 5,000 paired record bootstrap draws. The table gives Holm-adjusted P values from 108 metric-by-shift comparisons.
 - [Reference lines](results/reference_auroc.csv) records the comparison methods and AUROCs used as visual references.
 
 ## Evaluate query shifts
@@ -23,13 +23,13 @@ The pMHC evaluation command accepts one row per held-out test record. Provide th
 python -m scripts.revision.ed2b_query_shift.evaluate_pmhc pmhc_scores.csv pmhc_auroc.csv
 ```
 
-For the mutation analysis, provide the `row_id,fold,label,method,p0,p1,p2,p3` schema described in the [ablation analysis](../fig5_ablation/). Use the canonical row index as `row_id` and the shift keys in the result table as `method`. Each method must have the 55,417 common records. The evaluator averages scores for repeated target, position, amino-acid substitution and partner keys, then assigns the averages back to the corresponding records before resampling.
+For the mutation analysis, provide one score vector per shift for each of the 55,417 common records. Use the [ablation input schema](../fig5_ablation/) with the canonical row index as `row_id` and the shift key as `method`. Records that share a target, position, amino-acid substitution and partner receive their group mean score before resampling. The command applies Holm correction to the six shift-versus-center AUROC comparisons.
 
 ```bash
 python -m scripts.revision.ed2b_query_shift.evaluate_mutation mutation_shift_scores.csv mutation_shift_auroc.csv
 ```
 
-The [eligible row table](mutation_fixed_classifier_shift/data/eligible_rows.csv.gz) fixes the test support. Generate the shifted features using the original IntAct TSV and the existing ESM-2 and MINT setup.
+Generate the shifted features from the IntAct TSV using ESM-2 and MINT. The matrices follow the [eligible row table](mutation_fixed_classifier_shift/data/eligible_rows.csv.gz). Each record keeps its original target crop across shifts.
 
 ```bash
 python -m scripts.revision.ed2b_query_shift.build_mutation_shift_features Mutation_IMEx_IntAct_clean.tsv shift_features
@@ -40,7 +40,3 @@ To score the shifted feature matrices, install `xgboost==3.1.3` and supply a CSV
 ```bash
 python -m scripts.revision.ed2b_query_shift.score_fixed_mutation scripts/revision/ed2b_query_shift/mutation_fixed_classifier_shift/data/eligible_rows.csv.gz shift_features center_models mutation_shift_scores.csv
 ```
-
-Input feature matrices use the row order of `eligible_rows.csv` and the original target crop. The query is moved within the original crop and the same set of IDs is used for every condition. Model files and feature caches are external inputs.
-
-This command evaluates supplied fixed-classifier predictions. The archived table retains the original 108-test adjustment, while the command calculates the adjustment for the six AUROC contrasts in its input.

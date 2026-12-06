@@ -11,7 +11,7 @@ The training scripts in this directory implement ReCLIP-Anchor. The common-set e
 - [Common test pair IDs](data/common_eval_set_40622.csv.gz) identifies the fixed evaluation cohort.
 - [Common-set AUROCs](results/auroc_common_set.csv) contains the four AUROCs and 95% DeLong intervals.
 - [Full-test ReCLIP AUROC](results/reclip_full_test_auroc.csv) reports the separate 52,048-pair result.
-- [Paired comparison](results/comparison_common_set.csv) gives the two-sided paired DeLong comparison of MINT and ReCLIP on the common cohort. The figure reports P = 1.90e-20 and the table retains the exact value.
+- [Paired comparison](results/comparison_common_set.csv) gives the two-sided paired DeLong test for MINT and ReCLIP on the common cohort. The figure labels this comparison P = 1.90e-20.
 
 To evaluate score files, use CSV or gzip-compressed CSV with columns `protein_a,protein_b,label,score`. Pair order is immaterial. Supply the full test file for ReCLIP and scores covering the common set for the other methods. The command aligns scores by unordered pair, checks cohort sizes and labels and computes the DeLong intervals and test.
 

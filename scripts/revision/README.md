@@ -1,6 +1,6 @@
 # Revised manuscript analyses
 
-These analyses accompany the revised manuscript *Learning residue-level context for modeling protein-protein interactions*. Each panel directory contains its inputs, result tables and evaluation notes.
+These analyses accompany the revised manuscript *Learning residue-level context for modeling protein-protein interactions*.
 
 | Panel | Analysis |
 | --- | --- |
@@ -17,7 +17,7 @@ The preparation and evaluation commands use Python 3.10 or later. Install their 
 python -m pip install -r scripts/revision/requirements.txt
 ```
 
-See each panel directory for the command sequence, input columns and upstream model dependencies. The result tables retain the comparison families used for the reported P values. ROC-coordinate tables store evaluated curve points.
+Each panel README lists the commands, required inputs and result tables.
 
 Install Matplotlib to run the [Extended Data Fig. 2c ROC](ed2c_binary_ppi_gold_standard/#plot-extended-data-figure-2c) and [Fig. 5d radar](fig5_ablation/#plot-figure-5d) scripts:
 
