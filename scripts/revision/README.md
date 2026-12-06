@@ -6,6 +6,7 @@ These analyses accompany the revised manuscript *Learning residue-level context 
 | --- | --- |
 | Extended Data Fig. 2b | [Sensitivity to query residue selection](ed2b_query_shift/) |
 | Extended Data Fig. 2c | [Binary PPI prediction without a predefined query](ed2c_binary_ppi_gold_standard/) |
+| Extended Data Fig. 2d | [Partner-conditioned interface-residue prediction on DIPS-Plus](ed2d_interface_residue_dips/) |
 | Fig. 5 | [Ablation of residue-centered representations](fig5_ablation/) |
 | Extended Data Fig. 3a–b | [Generalization to unseen interactions and proteins](ed3_generalization/) |
 
@@ -17,7 +18,7 @@ The preparation and evaluation commands use Python 3.10 or later. Install their 
 python -m pip install -r scripts/revision/requirements.txt
 ```
 
-Each panel README lists the commands, required inputs and result tables.
+Each panel README lists the commands, required inputs and result tables. To reproduce Extended Data Fig. 2d, install its [figure dependencies](ed2d_interface_residue_dips/requirements.txt).
 
 ## Mutation record identities
 

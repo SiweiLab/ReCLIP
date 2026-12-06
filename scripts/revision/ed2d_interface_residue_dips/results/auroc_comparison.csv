@@ -1,0 +1,2 @@
+model_a,model_b,delta_auroc,bootstrap_se,log_p_raw,log_p_holm_cutoff_0_5,log_p_holm_upper_bound_12
+reclip_mlp,alphafold3,0.04902153448127511,0.0008872811830968646,-1530.4724653170854,-1528.1698802240912,-1527.9875586672974
