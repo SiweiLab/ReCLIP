@@ -5,7 +5,7 @@ Both panels compare ReCLIP, MINT, SWING and BERT-baseline on the four-class task
 - **Unseen interactions** groups an unordered interacting protein pair into one fold. All 56,397 evaluated records are tested once.
 - **Unseen proteins** holds out both proteins of each test interaction. For each fold, training uses records whose two endpoints are outside that fold, test uses records whose two endpoints are inside the fold and excluded records have one endpoint in the fold. The resulting test set contains 23,345 records across ten folds. The other 33,052 records never enter a test fold.
 
-The unseen-protein analysis uses the original protein assignment and the corresponding ReCLIP and MINT out-of-fold predictions. ReCLIP has an AUROC of 0.676444 on the 23,345 test records (95% bootstrap CI 0.670375–0.682334).
+The unseen-protein analysis uses the original protein assignment and the corresponding ReCLIP and MINT out-of-fold predictions. ReCLIP has an AUROC of 0.676444 on the 23,345 test records (95% bootstrap CI 0.670793–0.683021).
 
 ## Files and reproduction
 
@@ -18,7 +18,7 @@ python -m scripts.revision.folds unseen_pair_10fold
 python -m scripts.revision.folds unseen_protein_10fold
 ```
 
-AUROC integrates the mean one-vs-rest ROC over pooled out-of-fold predictions. Other metrics average the ten test folds. Intervals use 5,000 paired record bootstrap draws. For each metric, the figure compares ReCLIP with the highest-scoring displayed baseline. The P values in the result tables use Holm correction across 216 comparisons.
+AUROC integrates the mean one-vs-rest ROC over pooled out-of-fold predictions. Other metrics average the ten test folds. Intervals use 200 paired record bootstrap draws. For each metric, the figure compares ReCLIP with the highest-scoring displayed baseline. The P values in the result tables use Holm correction across 216 comparisons.
 
 Supply out-of-fold scores in the [Fig. 5 input format](../fig5_ablation/#evaluate-and-inspect-results). The evaluator checks row IDs, labels and fold assignments against the bundled indices and applies Holm correction to the comparisons it computes. Use seed 20261126 for unseen interactions and 20261127 for unseen proteins.
 

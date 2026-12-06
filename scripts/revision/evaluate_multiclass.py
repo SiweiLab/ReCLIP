@@ -120,7 +120,7 @@ def main():
     parser.add_argument("--outcome", action="append", choices=OUTCOMES, help="Defaults to overall")
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--bootstrap-draws", type=int, default=5000)
+    parser.add_argument("--bootstrap-draws", type=int, default=200)
     parser.add_argument("--protocol", choices=PROTOCOLS, help="Check the exact reference test membership")
     parser.add_argument("--average-method", action="append", default=[], metavar="METHOD=SOURCE1,SOURCE2",
                         help="Average a method's seed-level metrics within each bootstrap draw")

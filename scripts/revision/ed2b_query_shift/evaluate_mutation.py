@@ -40,7 +40,7 @@ def scores_in_manifest_order(path):
     return y, grouped
 
 
-def evaluate(path):
+def evaluate(path, draws=200):
     y, probabilities = scores_in_manifest_order(path)
     plans = [[RankedScores(y == k, scores[:, k]) for k in range(4)] for scores in probabilities]
 
@@ -49,9 +49,9 @@ def evaluate(path):
 
     observed = np.asarray(estimate(np.ones(len(y))))
     samples = []
-    for shard in range(5):
+    for shard, start in enumerate(range(0, draws, 1000)):
         rng = np.random.default_rng(np.random.SeedSequence([2026120402, 1, shard]))
-        for _ in range(1000):
+        for _ in range(min(1000, draws - start)):
             values = estimate(np.bincount(rng.integers(len(y), size=len(y)), minlength=len(y)))
             if np.isfinite(values).all():
                 samples.append(values)
@@ -64,7 +64,7 @@ def evaluate(path):
         lo, hi = np.percentile(sampled[:, i], [2.5, 97.5])
         row = dict(shift=METHODS[i], offset=offset, n=len(y), auroc=observed[i], ci_low=lo,
                    ci_high=hi, delta="", p_raw="", log_p_raw="", p_holm_within_panel="",
-                   attempted_bootstrap=5000, valid_bootstrap=len(sampled))
+                   attempted_bootstrap=draws, valid_bootstrap=len(sampled))
         if offset:
             difference = observed[i] - observed[zero]
             se = (sampled[:, i] - sampled[:, zero]).std(ddof=1)
@@ -82,8 +82,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scores", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--bootstrap-draws", type=int, default=200)
     args = parser.parse_args()
-    write_csv(args.out, evaluate(args.scores))
+    if args.bootstrap_draws < 2:
+        parser.error("Use at least two bootstrap draws")
+    write_csv(args.out, evaluate(args.scores, args.bootstrap_draws))
 
 
 if __name__ == "__main__":
