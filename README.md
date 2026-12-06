@@ -35,6 +35,7 @@ analyses, and compressed task data used for the ReCLIP manuscript.
 <p align="center">
   <a href="#highlights">Highlights</a> |
   <a href="#main-results">Main Results</a> |
+  <a href="#revised-manuscript-analyses">Revision Analyses</a> |
   <a href="#repository-layout">Layout</a> |
   <a href="#system-requirements">Requirements</a> |
   <a href="#installation">Installation</a> |
@@ -134,6 +135,15 @@ analyses, and compressed task data used for the ReCLIP manuscript.
 
 </details>
 
+## Revised Manuscript Analyses
+
+The [revision analyses](scripts/revision/) include query-position sensitivity,
+binary PPI prediction, ablations of residue-centered representations, and
+generalization to unseen interactions and proteins. The directory contains
+experimental and evaluation scripts, result tables, mutation fold assignments
+and plotting scripts for Extended Data Fig. 2c and Fig. 5d.
+The figure numbering in Main Results follows the preprint.
+
 ## Repository Layout
 
 ```text
@@ -143,6 +153,7 @@ scripts/
   peptide/                      Peptide-MHC pipelines and retained baselines
   clinvar/                      ClinVar interaction perturbation inference
   ablation/                     Lightweight scripts for rerunning ablation settings
+  revision/                     Revised manuscript analyses and result tables
 
 data/                           Compressed task dataset archives and extraction notes
 docs/assets/readme/             README-ready rendered manuscript figures

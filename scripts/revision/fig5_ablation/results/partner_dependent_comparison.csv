@@ -1,0 +1,2 @@
+metric,reference,comparator,delta,difference_ci_low,difference_ci_high,bootstrap_se,p_raw,p_adjusted,log_p_adjusted,holm_family
+auroc,reclip,intra_only,0.025191226359616903,0.015735222225958745,0.034541030860728544,0.004761178071360394,1.2167267597109968e-07,1.2167267597109968e-07,-15.921931381708466,6

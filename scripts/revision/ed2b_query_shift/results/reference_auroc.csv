@@ -1,0 +1,8 @@
+task,allele,method,auroc
+pmhc,HLA-A*02:02,mint,0.92
+pmhc,HLA-B*40:02,mint,0.865
+pmhc,HLA-C*05:01,mint,0.933
+pmhc,HLA-A*32:01,bert_baseline,0.794
+pmhc,HLA-B*38:01,bert_baseline,0.737
+pmhc,HLA-C*03:03,mint,0.756
+mutation,,mint,0.923
