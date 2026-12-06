@@ -140,8 +140,7 @@ analyses, and compressed task data used for the ReCLIP manuscript.
 The [revision analyses](scripts/revision/) include query-position sensitivity,
 binary PPI prediction, ablations of residue-centered representations, and
 generalization to unseen interactions and proteins. The directory contains
-experimental and evaluation scripts, result tables, mutation fold assignments
-and plotting scripts for Extended Data Fig. 2c and Fig. 5d.
+experimental and evaluation scripts, result tables and mutation fold assignments.
 The figure numbering in Main Results follows the preprint.
 
 ## Repository Layout

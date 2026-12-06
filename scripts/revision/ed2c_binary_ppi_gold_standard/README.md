@@ -10,6 +10,7 @@ The training scripts in this directory implement ReCLIP-Anchor. The common-set e
 
 - [Common test pair IDs](data/common_eval_set_40622.csv.gz) identifies the fixed evaluation cohort.
 - [Common-set AUROCs](results/auroc_common_set.csv) contains the four AUROCs and 95% DeLong intervals.
+- [Common-set ROC coordinates](results/roc_common_set.csv.gz) gives the curve points for all four methods.
 - [Full-test ReCLIP AUROC](results/reclip_full_test_auroc.csv) reports the separate 52,048-pair result.
 - [Paired comparison](results/comparison_common_set.csv) gives the two-sided paired DeLong test for MINT and ReCLIP on the common cohort. The figure labels this comparison P = 1.90e-20.
 
@@ -19,14 +20,6 @@ To evaluate score files, use CSV or gzip-compressed CSV with columns `protein_a,
 python -m scripts.revision.ed2c_binary_ppi_gold_standard.evaluate_common_set \
   --reclip-anchor reclip.csv --mint mint.csv --plmda-ppi plmda.csv --pplm-ppi pplm.csv \
   --out-dir binary_ppi_evaluation
-```
-
-## Plot Extended Data Figure 2c
-
-With [Matplotlib installed](../README.md#run-the-analyses), run [`plot_roc.py`](plot_roc.py) from the repository root. It reads the bundled [ROC coordinates](results/roc_common_set.csv.gz), AUROCs, confidence intervals and paired P value, and writes PDF and PNG files.
-
-```bash
-python -m scripts.revision.ed2c_binary_ppi_gold_standard.plot_roc --out-dir revision_figures
 ```
 
 ## Prepare pairs and extract features

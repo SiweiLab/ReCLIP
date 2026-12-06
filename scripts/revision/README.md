@@ -19,12 +19,6 @@ python -m pip install -r scripts/revision/requirements.txt
 
 Each panel README lists the commands, required inputs and result tables.
 
-Install Matplotlib to run the [Extended Data Fig. 2c ROC](ed2c_binary_ppi_gold_standard/#plot-extended-data-figure-2c) and [Fig. 5d radar](fig5_ablation/#plot-figure-5d) scripts:
-
-```bash
-python -m pip install "matplotlib>=3.6"
-```
-
 ## Mutation record identities
 
 `data/mutation_row_keys.csv.gz` identifies the 56,397 evaluated IntAct records in canonical row order. It contains the target, partner, mutation, label and original stratified tenfold assignment. Class IDs 0, 1, 2 and 3 denote no effect, disrupting, increasing and decreasing, respectively. The data archive linked from the [root README](../../README.md#data-and-artifacts) supplies the sequence inputs.
