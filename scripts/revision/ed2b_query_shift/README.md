@@ -5,7 +5,7 @@ The pMHC analysis evaluates shifts of −2 through +2 residues from the peptide 
 ## Result tables
 
 - [pMHC AUROCs](pmhc_center_shift/results/auroc_by_shift_per_allele.csv) contains 30 allele–position rows with pointwise 95% DeLong intervals and two-sided paired DeLong P values relative to the center. Holm correction covers the 24 comparisons.
-- [Mutation AUROCs](mutation_fixed_classifier_shift/results/shift_results_table.csv) reports seven AUROCs from the stratified tenfold test predictions. The 95% intervals use 5,000 paired record bootstrap draws. The table gives Holm-adjusted P values from 108 metric-by-shift comparisons.
+- [Mutation AUROCs](mutation_fixed_classifier_shift/results/shift_results_table.csv) reports seven AUROCs from the stratified tenfold test predictions. The 95% intervals use 200 paired record bootstrap draws. The table gives Holm-adjusted P values from 108 metric-by-shift comparisons.
 - [Reference lines](results/reference_auroc.csv) records the comparison methods and AUROCs used as visual references.
 
 ## Evaluate query shifts

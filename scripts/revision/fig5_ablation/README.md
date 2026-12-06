@@ -9,7 +9,7 @@
 
 ## Evaluate and inspect results
 
-The [result tables](results/) contain the points, intervals, paired comparisons and exact ROC coordinates. AUROC integrates the mean one-vs-rest ROC over pooled out-of-fold scores. AUPRC, balanced accuracy, precision and F1 use fold means. Overall balanced accuracy is macro recall. Per-class balanced accuracy averages sensitivity and specificity. CIs use 5,000 paired record draws. The source comparisons retain the full Holm families of 12, 6 and 90 for panels a, b and c.
+The [result tables](results/) contain the points, intervals, paired comparisons and exact ROC coordinates. AUROC integrates the mean one-vs-rest ROC over pooled out-of-fold scores. AUPRC, balanced accuracy, precision and F1 use fold means. Overall balanced accuracy is macro recall. Per-class balanced accuracy averages sensitivity and specificity. CIs use 200 paired record draws. The baseline intervals in panel b use 197 valid draws out of 200 attempts. The source comparisons retain the full Holm families of 12, 6 and 90 for panels a, b and c.
 
 Recalculate metrics for matched predictions with one row per method and test record. The input columns are `row_id,fold,label,method,p0,p1,p2,p3`. Class order and row identities are described in the [revision README](../README.md#mutation-record-identities). The first method is the comparison reference.
 
