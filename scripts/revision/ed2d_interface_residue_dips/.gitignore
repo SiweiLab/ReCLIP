@@ -1,0 +1,4 @@
+!data/scores/*.npz
+!results/ed2d_interface_residue.pdf
+/cache/
+/runs/
