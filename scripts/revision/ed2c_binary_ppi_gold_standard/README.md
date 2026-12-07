@@ -9,12 +9,12 @@ The training scripts in this directory implement ReCLIP-Anchor. The common-set e
 ## Inputs and evaluation
 
 - [Common test pair IDs](data/common_eval_set_40622.csv.gz) identifies the fixed evaluation cohort.
-- [Common-set AUROCs](results/auroc_common_set.csv) contains the four AUROCs and 95% DeLong intervals.
+- [Common-set AUROCs](results/auroc_common_set.csv) contains the four AUROCs and 95% bootstrap intervals.
 - [Common-set ROC coordinates](results/roc_common_set.csv.gz) gives the curve points for all four methods.
 - [Full-test ReCLIP AUROC](results/reclip_full_test_auroc.csv) reports the separate 52,048-pair result.
-- [Paired comparison](results/comparison_common_set.csv) gives the two-sided paired DeLong test for MINT and ReCLIP on the common cohort. The figure labels this comparison P = 1.90e-20.
+- [Paired comparison](results/comparison_common_set.csv) gives the two-sided Wald test using the paired bootstrap standard error for MINT and ReCLIP on the common cohort. The figure labels this comparison P = 4.44e-18.
 
-To evaluate score files, use CSV or gzip-compressed CSV with columns `protein_a,protein_b,label,score`. Pair order is immaterial. Supply the full test file for ReCLIP and scores covering the common set for the other methods. The command aligns scores by unordered pair, checks cohort sizes and labels and computes the DeLong intervals and test.
+To evaluate score files, use CSV or gzip-compressed CSV with columns `protein_a,protein_b,label,score`. Each pair is matched without regard to the order of its protein identifiers. Supply the full test file for ReCLIP and scores covering the common set for the other methods. The command aligns scores by unordered pair, checks cohort sizes and labels and computes percentile intervals from 200 paired bootstrap draws at the protein-pair level, using seed 42. The full-test ReCLIP interval uses a separate set of 200 draws. The [row order indices](data/bootstrap_pair_order.npz) map sorted pair keys to the original prediction table order for both test sets.
 
 ```bash
 python -m scripts.revision.ed2c_binary_ppi_gold_standard.evaluate_common_set \
