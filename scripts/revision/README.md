@@ -9,6 +9,8 @@ These analyses accompany the revised manuscript *Learning residue-level context 
 | Fig. 5 | [Ablation of residue-centered representations](fig5_ablation/) |
 | Extended Data Fig. 3a–b | [Generalization to unseen interactions and proteins](ed3_generalization/) |
 
+> **Extended Data Fig. 2a.** Benchmark results involving NetMHCpan 4.1b are temporarily withheld pending confirmation of publication permissions under the DTU academic software license. These results will be made available upon receipt of the necessary authorization.
+
 ## Run the analyses
 
 The preparation and evaluation commands use Python 3.10 or later. Install their dependencies with:
