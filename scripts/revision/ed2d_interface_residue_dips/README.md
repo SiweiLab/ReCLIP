@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python reproduce.py --from-scores
 ```
 
-The command writes the [mean chain AUROC and 95% interval for each method](results/auroc_per_chain_mean.csv), the [mean ROC curves](results/roc_per_chain_mean.csv) and the [paired ReCLIP versus AlphaFold 3 comparison](results/auroc_comparison.csv). To write the tables to another directory, pass `--output DIR`. The [finished ROC panel](results/ed2d_interface_residue.pdf) is included for reference.
+The command writes the [mean chain AUROC and 95% interval for each method](results/auroc_per_chain_mean.csv), the [mean ROC curves](results/roc_per_chain_mean.csv) and the [paired ReCLIP versus AlphaFold 3 comparison](results/auroc_comparison.csv). To write the tables to another directory, pass `--output DIR`.
 
 ## Labels and cross-validation
 
