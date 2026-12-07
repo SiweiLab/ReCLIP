@@ -1,0 +1,12 @@
+setting,metric,log_p_raw
+random_ppi,balanced_accuracy,-4.561491287060098
+random_ppi,ap,-171.5123952951099
+random_ppi,precision,-123.03334205454408
+random_ppi,recall,-164.85916748131763
+random_ppi,f1,-232.279496508402
+pair_disjoint,balanced_accuracy,-1088.3477722427215
+pair_disjoint,ap,-394.13539751416357
+pair_disjoint,precision,-172.2267320547983
+pair_disjoint,recall,-2036.2192236429878
+pair_disjoint,f1,-2086.0133237139944
+pair_disjoint,auroc,-58.78707940803561

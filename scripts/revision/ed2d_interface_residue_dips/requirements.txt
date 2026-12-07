@@ -1,0 +1,4 @@
+# Calculate Extended Data Fig. 2d statistics from residue scores.
+numpy==2.3.5
+scipy==1.16.3
+threadpoolctl==3.5.0

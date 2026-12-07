@@ -138,7 +138,7 @@ analyses, and compressed task data used for the ReCLIP manuscript.
 ## Revised Manuscript Analyses
 
 The [revision analyses](scripts/revision/) include query-position sensitivity,
-binary PPI prediction, ablations of residue-centered representations, and
+binary PPI prediction, [partner-conditioned interface-residue prediction on DIPS-Plus](scripts/revision/ed2d_interface_residue_dips/), ablations of residue-centered representations, and
 generalization to unseen interactions and proteins. The directory contains
 experimental and evaluation scripts, result tables and mutation fold assignments.
 The figure numbering in Main Results follows the preprint.
