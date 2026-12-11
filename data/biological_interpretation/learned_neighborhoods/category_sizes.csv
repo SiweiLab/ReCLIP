@@ -1,0 +1,4 @@
+distance_category,distance_category_label,mutation_queries,proteins,neighborhood_residue_selections,eligible_background_positions
+seq_proximal,Proximal in sequence,19547,3202,1319565,405727
+seq_distant_struct_proximal,"Distant in sequence, proximal in structure",6456,847,59648,57441
+seq_struct_distant,Distant in both sequence and structure,8409,960,102974,2593872

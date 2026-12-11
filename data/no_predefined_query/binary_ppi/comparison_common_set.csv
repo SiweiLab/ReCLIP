@@ -1,0 +1,2 @@
+reference,comparator,method,delta,difference_ci_low,difference_ci_high,standard_error,p_raw,p_figure_label
+mint,reclip_anchor,paired_bootstrap_wald,0.028192926496001025,0.020607104189526555,0.03404769452824045,0.003252898694628577,4.4359089433317954e-18,4.44e-18

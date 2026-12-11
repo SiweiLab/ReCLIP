@@ -1,0 +1,2 @@
+method,n,n_positive,n_negative,auroc,ci_lower,ci_upper
+reclip_anchor,52048,26024,26024,0.6517555298632329,0.646007403609294,0.656315533330048
